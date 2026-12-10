@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="BeforeYouBuy — Vérifiez les promesses publicitaires avant d'acheter.">
+  <title>BeforeYouBuy — Vérifier avant d'acheter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">B</span><span>BeforeYouBuy</span></a>
+    <nav><a href="#how">Comment ça marche</a><a href="#checker">Vérifier un produit</a></nav>
+    <a class="top-cta" href="#checker">Commencer <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> ACHETER EN TOUTE CONFIANCE</div>
+        <h1>Avant d’acheter,<br><span>vérifiez.</span></h1>
+        <p class="hero-text">Les publicités promettent beaucoup. BeforeYouBuy vous aide à comparer leurs promesses avec les informations officielles des produits.</p>
+        <a class="primary-btn" href="#checker">Vérifier une publicité <span>→</span></a>
+        <div class="hero-note"><span class="shield">✓</span> Des résultats expliqués, pas des suppositions.</div>
+      </div>
+      <div class="hero-visual" aria-label="Illustration de vérification d'un produit">
+        <div class="orb orb-one"></div><div class="orb orb-two"></div>
+        <div class="product-card">
+          <div class="product-top"><span class="mini-label">ANALYSE PRODUIT</span><span class="dots">•••</span></div>
+          <div class="cream-art"><div class="jar-lid"></div><div class="jar"><span>daily<br>care</span></div></div>
+          <div class="product-name">Crème hydratante</div>
+          <div class="product-sub">Exemple de vérification</div>
+          <div class="scan-line"></div>
+        </div>
+        <div class="floating-check"><span>✓</span><div><b>Vérification</b><small>des informations</small></div></div>
+        <div class="floating-source"><span class="source-icon">↗</span><div><b>Source officielle</b><small>Fiche produit</small></div></div>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <div><strong>01</strong><span>Analyser les promesses</span></div>
+      <div><strong>02</strong><span>Comparer les informations</span></div>
+      <div><strong>03</strong><span>Consulter le rapport</span></div>
+    </section>
+
+    <section class="checker-section" id="checker">
+      <div class="section-heading">
+        <div class="eyebrow">L'OUTIL DE VÉRIFICATION</div>
+        <h2>Une publicité vous intéresse ?<br><span>Vérifions-la ensemble.</span></h2>
+        <p>Ajoutez la promesse publicitaire et les informations trouvées sur la fiche officielle du produit.</p>
+      </div>
+
+      <div class="checker-layout">
+        <form id="check-form" class="check-form">
+          <div class="form-head"><div class="step-number">01</div><div><h3>Informations du produit</h3><p>Les éléments nécessaires à la comparaison.</p></div></div>
+          <label for="product">Nom du produit</label>
+          <input id="product" type="text" placeholder="Ex. : Crème hydratante" required>
+          <label for="claim">Promesse de la publicité</label>
+          <textarea id="claim" rows="3" placeholder="Ex. : Hydratation pendant 48 heures." required></textarea>
+          <label for="official">Informations officielles du produit</label>
+          <textarea id="official" rows="4" placeholder="Copiez ici les caractéristiques indiquées sur le site officiel ou la fiche produit..." required></textarea>
+          <label for="source">Lien de la source officielle <span class="optional">OPTIONNEL</span></label>
+          <input id="source" type="url" placeholder="https://www.marque.com/produit">
+          <button class="primary-btn submit-btn" type="submit">Analyser la promesse <span>→</span></button>
+          <p class="privacy-note"><span>🔒</span> Analyse basée sur les informations que vous fournissez.</p>
+        </form>
+
+        <aside class="result-panel" id="result-panel">
+          <div class="result-empty" id="empty-state">
+            <div class="empty-icon"><span>✓</span></div>
+            <h3>Votre rapport apparaîtra ici</h3>
+            <p>Remplissez les champs pour lancer une première vérification.</p>
+            <div class="empty-lines"><i></i><i></i><i></i></div>
+          </div>
+          <div class="result-content" id="result-content" hidden aria-live="polite">
+            <div class="result-top"><span class="mini-label">RAPPORT DE VÉRIFICATION</span><span class="report-tag">BBY · <span id="report-date"></span></span></div>
+            <div id="status-icon" class="status-icon">?</div>
+            <div id="status-label" class="status-label">Résultat</div>
+            <h3 id="result-title">Analyse terminée</h3>
+            <p id="result-summary" class="result-summary"></p>
+            <div class="result-divider"></div>
+            <div class="detail-label">PROMESSE ANALYSÉE</div>
+            <p id="result-claim" class="detail-text"></p>
+            <div class="detail-label">ÉLÉMENTS TROUVÉS</div>
+            <p id="result-evidence" class="detail-text"></p>
+            <div id="source-row" class="source-row" hidden><span>Source fournie</span><a id="source-link" href="#" target="_blank" rel="noopener">Consulter ↗</a></div>
+            <p class="disclaimer">Cette analyse est indicative et repose uniquement sur les informations saisies. Elle ne constitue pas une certification du produit.</p>
+            <button type="button" class="secondary-btn" id="reset-btn">Nouvelle vérification ↻</button>
+          </div>
+        </aside>
+      </div>
+      <p class="demo-hint">Pour tester : saisissez « hydratation 48 heures » comme promesse et « hydratation pendant 24 heures » dans les informations officielles.</p>
+    </section>
+
+    <section class="how-section" id="how">
+      <div class="section-heading centered">
+        <div class="eyebrow">SIMPLE & TRANSPARENT</div>
+        <h2>Comment ça <span>fonctionne ?</span></h2>
+      </div>
+      <div class="steps">
+        <article><div class="step-visual ad-visual"><span class="ad-pill">PUBLICITÉ</span><b>« Résultat<br>garanti en 48h »</b><i>✦</i></div><span class="step-count">ÉTAPE 01</span><h3>Partagez la promesse</h3><p>Repérez une affirmation dans une publicité ou une publication.</p></article>
+        <article><div class="step-visual search-visual"><div class="doc"><span>FICHE PRODUIT</span><i></i><i></i><i></i><b>✓</b></div></div><span class="step-count">ÉTAPE 02</span><h3>Comparez les informations</h3><p>Confrontez la promesse aux caractéristiques disponibles.</p></article>
+        <article><div class="step-visual report-visual"><div class="report-mini"><b>Rapport</b><span class="report-line"></span><span class="report-line short"></span><span class="report-ok">✓ Vérification</span></div></div><span class="step-count">ÉTAPE 03</span><h3>Consultez le résultat</h3><p>Découvrez ce qui est confirmé ou reste à vérifier.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">B</span><span>BeforeYouBuy</span></a><p>Vérifier avant d'acheter. <span>© 2026 BeforeYouBuy</span></p></footer>
+  <script src="script.js"></script>
+</body>
+</html>
